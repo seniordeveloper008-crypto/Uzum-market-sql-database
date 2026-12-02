@@ -1,11 +1,14 @@
 import { Router } from "express"
 import authController from "../controllers/auth.controller.js"
-const authRouter=new Router()
+import { validate } from "../middleware/validate.middleware.js"
+import { CreatuserSchema, LoginSchema } from "../validation/uzum.validate.js"
+
+const authRouter = new Router()
 
 authRouter
-.post('/login' ,authController.login)
-.post('/register',authController.register)
+  .post('/login', validate(LoginSchema), authController.login)
+  .post('/register', validate(CreatuserSchema), authController.register)
 
-export{
-authRouter
+export {
+  authRouter
 }
